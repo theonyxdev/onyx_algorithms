@@ -1,0 +1,25 @@
+.hero { padding: 72px 0 40px; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.kicker { margin-bottom: 14px; }
+h1 { font-size: clamp(44px, 7vw, 80px); line-height: .98; letter-spacing: -.035em; margin: 0 0 20px; font-weight: 900; }
+.accent { color: var(--red); }
+.lead { font-size: 19px; color: var(--muted); max-width: 520px; margin: 0 0 28px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.section { padding: 40px 0; scroll-margin-top: 70px; }
+.group + .group { margin-top: 44px; }
+.group-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+.group-head h2 { font-size: 30px; margin: 0; }
+.count { font: 700 13px var(--mono); color: var(--dim); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.step { padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: rgb(22 28 37 / .5); }
+.step-n { font: 800 13px var(--mono); color: var(--red); }
+.step h3 { margin: 6px 0; font-size: 20px; }
+.step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 900px) {
+  .hero { padding: 44px 0 24px; }
+  .hero-grid, .steps { grid-template-columns: 1fr; gap: 28px; }
+}

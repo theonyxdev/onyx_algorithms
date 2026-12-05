@@ -1,0 +1,33 @@
+.head {
+  padding: 34px 0 0;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 7%, transparent), transparent);
+}
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--dim); margin-bottom: 22px; }
+.crumbs a { color: var(--muted); }
+
+.title { display: flex; align-items: center; gap: 22px; }
+.avatar { filter: drop-shadow(0 12px 28px color-mix(in srgb, var(--c) 45%, transparent)); }
+.kicker { margin-bottom: 6px; }
+h1 { margin: 0; font-size: clamp(40px, 6vw, 60px); line-height: 1; letter-spacing: -.03em; }
+.character { margin: 8px 0 0; font-size: 19px; font-weight: 700; color: var(--c); }
+
+.tabs { display: flex; gap: 4px; margin-top: 28px; }
+.tabs a { padding: 12px 18px; margin-bottom: -1px; font-weight: 700; color: var(--muted); border-bottom: 2.5px solid transparent; }
+.tabs a:hover { color: var(--text); text-decoration: none; }
+.tabs a.on { color: var(--text); border-bottom-color: var(--c); }
+
+@media (max-width: 560px) {
+  .title { gap: 14px; }
+  .avatar { width: 64px !important; }
+  .character { font-size: 16px; }
+  .tabs { margin-top: 20px; }
+  .tabs a { padding: 10px 14px; }
+  /* On the play tab the board matters; the header gets out of the way. */
+  .compact { padding-top: 16px; }
+  .compact .crumbs, .compact .kicker { display: none; }
+  .compact .avatar { width: 44px !important; }
+  .compact h1 { font-size: 32px; }
+  .compact .character { margin-top: 2px; font-size: 14px; }
+  .compact .tabs { margin-top: 12px; }
+}

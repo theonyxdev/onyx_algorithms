@@ -1,0 +1,42 @@
+<div class="board">
+  <canvas #board aria-label="Карта: ставь стены, двигай себя"></canvas>
+</div>
+
+<aside class="panel">
+  <h2>Спрячься от <span class="red">A*</span></h2>
+  <p class="sub">
+    Ставь стены пальцем или мышкой, перетаскивай себя и врага. Спрятаться совсем нельзя:
+    дорога к тебе должна остаться. Заставь его проверить как можно больше клеток.
+  </p>
+
+  @let s = stats();
+  <div class="stats">
+    <div class="stat"><span class="k">A* проверил</span><span class="v red">{{ s?.checked ?? 0 }}</span></div>
+    <div class="stat"><span class="k">твой рекорд</span><span class="v yellow">{{ s?.best ?? 0 }}</span></div>
+    <div class="stat"><span class="k">путь до тебя</span><span class="v">{{ s?.pathSteps ?? '–' }}</span></div>
+    <div class="stat"><span class="k">тупой проверил бы</span><span class="v muted">{{ s?.bfsChecked ?? '–' }}</span></div>
+  </div>
+
+  @if (note(); as text) {
+    <p class="msg green" aria-live="polite">{{ text }}</p>
+  } @else {
+    <p class="msg" [class.yellow]="hint()?.tone === 'yellow'" aria-live="polite">{{ hint()?.text }}</p>
+  }
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" (click)="run()">▶ Пустить врага</button>
+    <button type="button" class="btn" (click)="reset()">Сброс</button>
+    <button type="button" class="btn btn-ghost-green" (click)="share()">Поделиться</button>
+  </div>
+
+  <ul class="legend">
+    <li><i class="sw checked"></i>клетки, которые A* успел проверить</li>
+    <li><i class="sw wall"></i>стены: <b>{{ s?.walls ?? 0 }}</b> из <b>{{ s?.wallLimit ?? 0 }}</b></li>
+    <li><i class="sw path"></i>его путь к тебе</li>
+  </ul>
+
+  <p class="tip">
+    Подсказка: он верит оценке «сколько примерно осталось». Тупик, который смотрит на тебя,
+    заставляет его залезть внутрь и проверить всё.
+  </p>
+</aside>

@@ -1,0 +1,14 @@
+import type {Type} from '@angular/core';
+
+/**
+ * Folder name in visualizations/ → the Angular component that hosts it.
+ * Each entry is a lazy import, so every game becomes its own chunk.
+ * build-content.mjs checks that the folder exists; this map says how to show it.
+ */
+const VISUALIZATIONS: Record<string, () => Promise<Type<unknown>>> = {
+  astar: () => import('./hide-from-astar/hide-from-astar-game').then(m => m.HideFromAstarGame),
+};
+
+export async function loadVisualization(name: string): Promise<Type<unknown> | undefined> {
+  return VISUALIZATIONS[name]?.();
+}

@@ -1,0 +1,31 @@
+@if (algorithm(); as a) {
+  <header class="head" [class.compact]="onPlay()" [style.--c]="a.color">
+    <div class="wrap">
+      <nav class="crumbs">
+        <a routerLink="/" fragment="series">Все персонажи</a><span>/</span>
+        <span>{{ categoryTitle() }}</span><span>/</span>
+        <span>#{{ a.number }} {{ a.title }}</span>
+      </nav>
+      <div class="title">
+        <onyx-avatar class="avatar" [color]="a.color" [size]="88" />
+        <div>
+          <div class="kicker">Персонаж #{{ a.number }}</div>
+          <h1>{{ a.title }}</h1>
+          <p class="character">{{ a.character }}</p>
+        </div>
+      </div>
+      <nav class="tabs">
+        <a routerLink="." routerLinkActive="on" [routerLinkActiveOptions]="{exact: true}" ariaCurrentWhenActive="page">Обзор</a>
+        @if (a.visualization) {
+          <a routerLink="play" routerLinkActive="on" ariaCurrentWhenActive="page">Играть</a>
+        }
+        @if (a.code.length) {
+          <a routerLink="code" routerLinkActive="on" ariaCurrentWhenActive="page">Код</a>
+        }
+      </nav>
+    </div>
+  </header>
+  <div class="wrap" [style.--accent]="a.color">
+    <router-outlet />
+  </div>
+}

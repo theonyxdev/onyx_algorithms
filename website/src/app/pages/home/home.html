@@ -1,0 +1,50 @@
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Серия канала The Onyx Dev</div>
+      <h1>Алгоритмы<span class="accent">-</span><br>персонажи</h1>
+      <p class="lead">
+        Каждый алгоритм — персонаж из ролика. Посмотри, как он думает, сыграй против него
+        и разбери код на TypeScript и Python.
+      </p>
+      <div class="cta">
+        @if (catalog.latest; as latest) {
+          <a class="btn btn-primary" [routerLink]="['/', latest.slug, 'play']">▶ Сыграть против {{ latest.title }}</a>
+        }
+        <a class="btn" routerLink="/" fragment="series">Все персонажи</a>
+      </div>
+    </div>
+    <onyx-hero-board />
+  </div>
+</section>
+
+<section id="series" class="wrap section">
+  @for (group of catalog.groups; track group.id) {
+    <div class="group">
+      <div class="group-head">
+        <h2>{{ group.title }}</h2>
+        <span class="count">{{ group.algorithms.length }} из {{ group.algorithms.length + group.upcoming.length }}</span>
+      </div>
+      <div class="grid">
+        @for (algorithm of group.algorithms; track algorithm.slug) {
+          <onyx-algorithm-card [algorithm]="algorithm" />
+        }
+        @for (next of group.upcoming; track next.number) {
+          <onyx-upcoming-card [upcoming]="next" />
+        }
+      </div>
+    </div>
+  }
+</section>
+
+<section class="wrap section">
+  <div class="steps">
+    @for (step of steps; track step.title; let i = $index) {
+      <div class="step">
+        <span class="step-n">0{{ i + 1 }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </div>
+    }
+  </div>
+</section>

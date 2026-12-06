@@ -5,6 +5,8 @@ export interface Algorithm {
   readonly title: string;
   /** The title in the genitive, for "Сыграть против …". */
   readonly opponent: string;
+  /** The one the home page invites you to play: the character of the latest video. */
+  readonly featured: boolean;
   readonly category: string;
   /** The character line from the video: "Враг, который уже знает дорогу". */
   readonly character: string;

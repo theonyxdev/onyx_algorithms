@@ -1,0 +1,43 @@
+<div class="board worlds">
+  <canvas #map width="256" height="256" aria-label="Карта мира из шума Перлина"></canvas>
+  <div class="seed-row">
+    <label class="seed">
+      <span class="k">сид</span>
+      <input type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="Сид мира"
+             [value]="seedText()" (input)="input($any($event.target).value)" />
+    </label>
+    <button type="button" class="btn btn-primary" (click)="roll()">🎲 Другой мир</button>
+  </div>
+  <label class="layers">
+    <span class="k">слои: {{ octaves() }}</span>
+    <input type="range" min="1" max="8" step="1" [value]="octaves()" (input)="setOctaves($any($event.target).value)" />
+  </label>
+  @if (note(); as text) {
+    <p class="msg green" aria-live="polite">{{ text }}</p>
+  } @else {
+    <p class="msg" [class.green]="message().tone === 'green'" aria-live="polite">{{ message().text }}</p>
+  }
+</div>
+
+<aside class="panel">
+  <h2>Миры <span class="teal">Перлина</span></h2>
+  <p class="sub">
+    Один сид — один мир. Перлин ставит случайные склоны в узлах сетки и плавно их соединяет, а слои
+    помельче добавляют горы. Найди сид с самой высокой горой.
+  </p>
+
+  <div class="stats three">
+    <div class="stat"><span class="k">высшая точка</span><span class="v">{{ world().peak }} м</span></div>
+    <div class="stat"><span class="k">вода</span><span class="v cyan">{{ world().water }}%</span></div>
+    <div class="stat"><span class="k">рекорд</span><span class="v yellow">{{ record()?.peak ?? 0 }} м</span></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-ghost-green" (click)="share()">Поделиться миром</button>
+  </div>
+
+  <p class="tip">
+    Подвигай «слои»: на одном слое только плавные холмы, на восьми береговая линия становится рваной, как на
+    настоящих картах. Рекорд считается на {{ defaultOctaves }} слоях.
+  </p>
+</aside>

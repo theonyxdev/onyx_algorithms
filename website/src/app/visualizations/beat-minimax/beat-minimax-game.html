@@ -1,0 +1,58 @@
+<div class="board ttt-wrap">
+  <div class="ttt" role="grid" aria-label="Крестики-нолики">
+    @for (cell of [0, 1, 2, 3, 4, 5, 6, 7, 8]; track cell) {
+      @let m = mark(cell);
+      @let t = thoughtAt()[cell];
+      <button type="button" class="cell"
+              [class.x]="m === 'X'" [class.o]="m === 'O'"
+              [class.his]="m === game().him" [class.last]="cell === game().lastMove"
+              [class.win]="line().has(cell)"
+              [disabled]="!!m || outcome() !== 'playing'"
+              [attr.aria-label]="m ? m : 'Пустая клетка ' + (cell + 1)"
+              (click)="tap(cell)">
+        @if (m) {
+          <span class="mark">{{ m === 'X' ? '✕' : '◯' }}</span>
+        }
+        @if (showThoughts() && t !== null && (!m || cell === game().lastMove)) {
+          <span class="thought" [class.plus]="t > 0" [class.zero]="t === 0" [class.minus]="t < 0">{{ t > 0 ? '+1' : t < 0 ? '−1' : '0' }}</span>
+        }
+      </button>
+    }
+  </div>
+
+  @if (note(); as text) {
+    <p class="msg green" aria-live="polite">{{ text }}</p>
+  } @else {
+    <p class="msg" [class.yellow]="message().tone === 'yellow'" [class.green]="message().tone === 'green'"
+       [class.red]="message().tone === 'red'" aria-live="polite">{{ message().text }}</p>
+  }
+  @if (showThoughts()) {
+    <p class="legend-line">числа — что он увидел, если бы пошёл туда: <b class="pink">+1</b> выигрывает · <b class="yellow">0</b> ничья · <b class="green">−1</b> проигрывает</p>
+  }
+</div>
+
+<aside class="panel">
+  <h2>Обыграй <span class="pink">Минимакса</span></h2>
+  <p class="sub">
+    Крестики-нолики против бота, который перед каждым ходом доигрывает в голове все партии до конца.
+    Числа в клетках — что он увидел: +1 там он выигрывает, 0 ничья, −1 проигрывает.
+  </p>
+
+  <div class="stats three">
+    <div class="stat"><span class="k">победы</span><span class="v green">{{ score().wins }}</span></div>
+    <div class="stat"><span class="k">ничьи</span><span class="v yellow">{{ score().draws }}</span></div>
+    <div class="stat"><span class="k">поражения</span><span class="v red">{{ score().losses }}</span></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" (click)="restart()">Новая партия</button>
+    <button type="button" class="btn" (click)="toggleStart()">{{ youStart() ? 'Пусть ходит первым' : 'Хочу ходить первым' }}</button>
+    <button type="button" class="btn" (click)="showThoughts.set(!showThoughts())">{{ showThoughts() ? 'Скрыть его мысли' : 'Показать его мысли' }}</button>
+    <button type="button" class="btn btn-ghost-green" (click)="share()">Поделиться</button>
+  </div>
+
+  <p class="tip">
+    Подсказка: первым ходом займи угол. Он ответит центром — единственный ход, который не проигрывает.
+    Дальше смотри на его числа: где у него «+1», туда тебе ставить нельзя.
+  </p>
+</aside>

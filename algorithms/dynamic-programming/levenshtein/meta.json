@@ -1,6 +1,6 @@
 {
   "slug": "levenshtein",
-  "number": 4,
+  "number": 5,
   "title": "Левенштейн",
   "opponent": "Левенштейна",
   "character": "Знает, что ты хотел написать",

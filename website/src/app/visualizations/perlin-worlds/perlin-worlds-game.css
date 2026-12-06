@@ -1,0 +1,28 @@
+.worlds { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.worlds canvas { aspect-ratio: 1; image-rendering: auto; cursor: default; }
+
+.seed-row { display: flex; gap: 10px; align-items: stretch; }
+.seed {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0 14px;
+  border-radius: 14px; background: #1b2330; border: 2px solid var(--line-2);
+}
+.seed:focus-within { border-color: #5fd4c4; }
+.seed input {
+  flex: 1; min-width: 0; padding: 12px 0; border: 0; outline: none; background: none;
+  font: 800 24px var(--mono); color: var(--text);
+}
+.seed-row .btn { flex: none; padding: 12px 16px; }
+
+.layers { display: flex; align-items: center; gap: 12px; }
+.layers .k { width: 64px; flex: none; }
+.layers input { flex: 1; accent-color: #5fd4c4; }
+
+.worlds .msg { margin: 0; min-height: 0; }
+.teal { color: #5fd4c4; }
+.stats.three { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 560px) {
+  .worlds { padding: 8px; }
+  .seed input { font-size: 20px; }
+  .stats.three .v { font-size: 18px; }
+}

@@ -11,8 +11,9 @@ a playable visualization that works on a phone, and short TypeScript and Python 
 |---|---|---|---|
 | 1 | **A\***, the enemy who already knows the way | [play](https://theonyxdev.github.io/onyx_algorithms/astar/play) | [typescript](algorithms/graphs/astar/astar.ts) · [python](algorithms/graphs/astar/astar.py) |
 | 2 | **Dijkstra**, the navigator who knows how to get you home faster | [play](https://theonyxdev.github.io/onyx_algorithms/dijkstra/play) | [typescript](algorithms/graphs/dijkstra/dijkstra.ts) · [python](algorithms/graphs/dijkstra/dijkstra.py) |
-| 3 | **Greedy**, who hands you your change and sometimes gets it wrong | [play](https://theonyxdev.github.io/onyx_algorithms/greedy/play) | [typescript](algorithms/greedy/greedy/greedy.ts) · [python](algorithms/greedy/greedy/greedy.py) |
-| 4 | **Levenshtein**, who knows what you meant to type | [play](https://theonyxdev.github.io/onyx_algorithms/levenshtein/play) | [typescript](algorithms/dynamic-programming/levenshtein/levenshtein.ts) · [python](algorithms/dynamic-programming/levenshtein/levenshtein.py) |
+| 3 | **Minimax**, who never loses at tic-tac-toe | [play](https://theonyxdev.github.io/onyx_algorithms/minimax/play) | [typescript](algorithms/game-ai/minimax/minimax.ts) · [python](algorithms/game-ai/minimax/minimax.py) |
+| 4 | **Perlin noise**, who builds whole worlds out of one number | [play](https://theonyxdev.github.io/onyx_algorithms/perlin/play) | [typescript](algorithms/procedural/perlin/perlin.ts) · [python](algorithms/procedural/perlin/perlin.py) |
+| 5 | **Levenshtein**, who knows what you meant to type | [play](https://theonyxdev.github.io/onyx_algorithms/levenshtein/play) | [typescript](algorithms/dynamic-programming/levenshtein/levenshtein.ts) · [python](algorithms/dynamic-programming/levenshtein/levenshtein.py) |
 
 ## Layout
 
@@ -21,7 +22,8 @@ algorithms/
   categories.json              category id → title (graphs, searching, sorting, dynamic-programming, greedy, …)
   upcoming.json                characters announced on the home page
   <category>/<slug>/
-    meta.json                  number, title, character line, colour, tags, facts, code files, visualization
+    meta.json                  number, title, character line, colour, tags, facts, code files, visualization,
+                               "featured": true on the character of the latest video (home page button)
     README.md                  overview: how it thinks         → /<slug>
     implementation.md          walkthrough, <!-- code --> slot → /<slug>/code
     <slug>.ts, <slug>.py       the implementations, pure modules
@@ -38,7 +40,7 @@ website/                       Angular app (standalone components, signals, lazy
 ```
 
 Every game imports the same file that the Code tab shows, and the tests pin the numbers from each video
-(A*: 55 cells against 153; Dijkstra: 12 minutes against 20; Greedy: 30 + 12 + 6 against 24 + 24; Levenshtein: «превет» is one edit from «привет»),
+(A*: 55 cells against 153; Dijkstra: 12 minutes against 20; Minimax: 255 168 games and a draw; Perlin: TypeScript and Python give the same world for one seed; Levenshtein: «превет» is one edit from «привет»),
 so the video, the code and the game cannot drift apart.
 
 ## Add an algorithm

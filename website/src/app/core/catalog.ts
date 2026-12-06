@@ -26,7 +26,8 @@ export class Catalog {
     }))
     .filter(g => g.algorithms.length + g.upcoming.length > 0);
 
-  readonly latest: Algorithm | undefined = ALGORITHMS.at(-1);
+  /** The character of the latest video ("featured": true in meta.json), else the highest number. */
+  readonly latest: Algorithm | undefined = ALGORITHMS.find(a => a.featured) ?? ALGORITHMS.at(-1);
 
   bySlug(slug: string): Algorithm | undefined {
     return ALGORITHMS.find(a => a.slug === slug);

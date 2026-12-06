@@ -20,5 +20,6 @@
     {"lang": "typescript", "label": "TypeScript", "file": "perlin.ts"},
     {"lang": "python", "label": "Python", "file": "perlin.py"}
   ],
-  "visualization": "perlin"
+  "visualization": "perlin",
+  "featured": true
 }

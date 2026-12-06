@@ -20,6 +20,5 @@
     {"lang": "typescript", "label": "TypeScript", "file": "dijkstra.ts"},
     {"lang": "python", "label": "Python", "file": "dijkstra.py"}
   ],
-  "visualization": "dijkstra",
-  "featured": true
+  "visualization": "dijkstra"
 }

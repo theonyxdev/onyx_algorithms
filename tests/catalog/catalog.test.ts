@@ -40,7 +40,9 @@ describe('catalog metadata', () => {
   });
 
   it('rejects duplicate slugs and numbers, unknown ids and a folder mismatch', () => {
-    const dijkstra = entries.find(e => e.folder === 'dijkstra')!;
+    const real = entries.find(e => e.folder === 'dijkstra')!;
+    // Featured on purpose, whoever carries the flag today: three of them must be refused.
+    const dijkstra = {...real, meta: {...real.meta, featured: true}};
     const errors = validate([
       dijkstra,
       {folder: 'dijkstra', meta: {...dijkstra.meta}},

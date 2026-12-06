@@ -8,10 +8,10 @@ h1 { font-size: clamp(44px, 7vw, 80px); line-height: .98; letter-spacing: -.035e
 
 .section { padding: 40px 0; scroll-margin-top: 70px; }
 .group + .group { margin-top: 44px; }
-.group-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+.group-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 2px; margin-bottom: 20px; }
 .group-head h2 { font-size: 30px; margin: 0; }
-.count { font: 700 13px var(--mono); color: var(--dim); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.count { font: 700 13px var(--mono); color: var(--dim); white-space: nowrap; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }
 
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .step { padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: rgb(22 28 37 / .5); }
@@ -21,5 +21,14 @@ h1 { font-size: clamp(44px, 7vw, 80px); line-height: .98; letter-spacing: -.035e
 
 @media (max-width: 900px) {
   .hero { padding: 44px 0 24px; }
-  .hero-grid, .steps { grid-template-columns: 1fr; gap: 28px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+@media (max-width: 560px) {
+  .hero { padding-top: 28px; }
+  .lead { font-size: 17px; margin-bottom: 22px; }
+  .cta .btn { flex: 1 1 100%; text-align: center; }
+  .group-head h2 { font-size: 24px; }
+  .step { padding: 14px 16px; }
+  .step h3 { font-size: 17px; }
 }

@@ -43,8 +43,17 @@ import {TrustedHtmlPipe} from '../../core/trusted-html.pipe';
     dt { font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
     dd { margin: 3px 0 0; font-weight: 700; }
     @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; gap: 28px; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
       aside { position: static; }
+    }
+    @media (max-width: 560px) {
+      /* The game is why most people come from a phone: the button goes above the text. */
+      .layout { padding-top: 20px; gap: 20px; }
+      aside { order: -1; }
+      dl { padding: 2px 14px; }
+      dl div { padding: 8px 0; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+      dd { margin: 0; text-align: right; font-size: 14px; }
+      .lede { font-size: 17px; }
     }
   `,
 })

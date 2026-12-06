@@ -52,10 +52,15 @@ h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.02em; }
 }
 
 @media (max-width: 900px) {
-  :host { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  :host { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 16px; }
   .panel { position: static; }
 }
 @media (max-width: 560px) {
+  /* On a phone the board fills the screen: what to do and the buttons come right under it, stats after. */
+  .panel { display: flex; flex-direction: column; gap: 12px; }
+  .panel > * { margin: 0; }
+  .panel .msg { order: -2; }
+  .panel .actions { order: -1; }
   .board { padding: 6px; border-radius: 16px; }
   h2, .sub { display: none; }
   .v { font-size: 22px; }

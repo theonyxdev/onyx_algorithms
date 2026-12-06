@@ -8,6 +8,7 @@ import type {Type} from '@angular/core';
 const VISUALIZATIONS: Record<string, () => Promise<Type<unknown>>> = {
   astar: () => import('./hide-from-astar/hide-from-astar-game').then(m => m.HideFromAstarGame),
   dijkstra: () => import('./race-dijkstra/race-dijkstra-game').then(m => m.RaceDijkstraGame),
+  greedy: () => import('./beat-greedy/beat-greedy-game').then(m => m.BeatGreedyGame),
   levenshtein: () => import('./fool-levenshtein/fool-levenshtein-game').then(m => m.FoolLevenshteinGame),
 };
 

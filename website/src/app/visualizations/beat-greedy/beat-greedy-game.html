@@ -1,0 +1,69 @@
+<div class="board change">
+  <div class="owed">
+    <span class="k">сдача · {{ round().set.name }}</span>
+    <b>{{ round().amount }}</b>
+  </div>
+
+  <div class="bar" role="progressbar" [attr.aria-valuenow]="sum()" aria-valuemin="0" [attr.aria-valuemax]="round().amount">
+    <span [style.width.%]="progress()" [class.over]="verdict().kind === 'over'" [class.full]="done()"></span>
+  </div>
+  <div class="sum"><span class="k">у тебя</span> {{ sum() }} из {{ round().amount }} · {{ picked().length }} {{ coinsWord(picked().length) }}</div>
+
+  <div class="tray" aria-label="Твоя сдача">
+    @for (coin of picked(); track $index; let i = $index) {
+      <button type="button" class="coin small mine" [disabled]="done()" (click)="remove(i)" [attr.aria-label]="'Убрать ' + coin">{{ coin }}</button>
+    } @empty {
+      <span class="empty">здесь твоя сдача, монету можно убрать нажатием</span>
+    }
+  </div>
+
+  @if (note(); as text) {
+    <p class="msg green" aria-live="polite">{{ text }}</p>
+  } @else {
+    <p class="msg" [class.yellow]="message().tone === 'yellow'" [class.green]="message().tone === 'green'"
+       [class.red]="message().tone === 'red'" aria-live="polite">{{ message().text }}</p>
+  }
+
+  @if (done()) {
+    <div class="his">
+      <span class="k">Жадный: {{ round().greedy.length }} {{ coinsWord(round().greedy.length) }}</span>
+      <div class="row">
+        @for (coin of round().greedy; track $index) { <span class="coin small greedy">{{ coin }}</span> }
+      </div>
+      <span class="k">лучше не бывает: {{ round().best.length }} {{ coinsWord(round().best.length) }}</span>
+      <div class="row">
+        @for (coin of round().best; track $index) { <span class="coin small best">{{ coin }}</span> }
+      </div>
+    </div>
+  } @else {
+    <div class="purse" aria-label="Монеты">
+      @for (coin of coins(); track coin) {
+        <button type="button" class="coin" (click)="add(coin)" [attr.aria-label]="'Добавить ' + coin">{{ coin }}</button>
+      }
+    </div>
+  }
+</div>
+
+<aside class="panel">
+  <h2>Обыграй <span class="gold">Жадного</span></h2>
+  <p class="sub">
+    Отсчитай сдачу точно. Жадный всегда берёт самую крупную монету, которая влезает.
+    Выдай меньше монет, чем он, и ты победил.
+  </p>
+
+  <div class="stats">
+    <div class="stat"><span class="k">обыграл</span><span class="v yellow">{{ score().wins }}</span></div>
+    <div class="stat"><span class="k">раундов</span><span class="v">{{ score().rounds }}</span></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" (click)="next()">Новая сдача</button>
+    <button type="button" class="btn" (click)="retry()" [disabled]="!picked().length">Сначала</button>
+    <button type="button" class="btn btn-ghost-green" (click)="share()">Поделиться</button>
+  </div>
+
+  <p class="tip">
+    Подсказка: Жадный не умеет передумать. Если крупная монета оставляет неудобный остаток, возьми
+    две монеты поменьше. 48 = 24 + 24, а не 30 + 12 + 6.
+  </p>
+</aside>

@@ -1,0 +1,24 @@
+{
+  "slug": "levenshtein",
+  "number": 5,
+  "title": "Левенштейн",
+  "opponent": "Левенштейна",
+  "character": "Знает, что ты хотел написать",
+  "tagline": "Считает, сколько правок (заменить, вставить, удалить букву) отделяет твоё слово от каждого слова словаря, и берёт самое близкое.",
+  "color": "#d2a8ff",
+  "categories": ["strings"],
+  "paradigms": ["dynamic-programming"],
+  "difficulty": "intermediate",
+  "tags": ["опечатки", "строки", "динамическое программирование"],
+  "facts": [
+    ["Придуман", "1965, Владимир Левенштейн"],
+    ["Считает", "минимум правок"],
+    ["Время", "O(n·m) для двух слов"],
+    ["Где живёт", "проверка опечаток, поиск, ДНК"]
+  ],
+  "code": [
+    {"lang": "typescript", "label": "TypeScript", "file": "levenshtein.ts"},
+    {"lang": "python", "label": "Python", "file": "levenshtein.py"}
+  ],
+  "visualization": "levenshtein"
+}

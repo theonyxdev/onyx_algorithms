@@ -10,7 +10,7 @@
   content: ""; position: absolute; width: 220px; height: 220px; right: -80px; top: -90px; border-radius: 50%;
   background: var(--c); opacity: .1; filter: blur(40px); pointer-events: none;
 }
-:host(:hover) {
+:host(:hover), :host(:focus-within) {
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--c) 55%, var(--line));
   box-shadow: 0 18px 50px -24px color-mix(in srgb, var(--c) 60%, transparent);
@@ -20,8 +20,11 @@
 .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .num { font: 800 14px var(--mono); color: var(--dim); }
 h3 { font-size: 30px; margin: 0; line-height: 1.1; }
-.character { color: var(--c); font-weight: 700; margin: 4px 0 10px; }
-.tagline { color: var(--muted); font-size: 15px; margin: 0 0 16px; flex: 1; }
+.character { color: var(--c); font-weight: 700; font-size: 17px; line-height: 1.35; margin: 4px 0 10px; }
+.tagline {
+  color: var(--muted); font-size: 15px; margin: 0 0 16px; flex: 1;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; align-self: start;
+}
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
 
 .actions { display: flex; gap: 8px; position: relative; z-index: 2; }

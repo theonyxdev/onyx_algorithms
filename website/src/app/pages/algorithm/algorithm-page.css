@@ -12,6 +12,19 @@
 h1 { margin: 0; font-size: clamp(40px, 6vw, 60px); line-height: 1; letter-spacing: -.03em; }
 .character { margin: 8px 0 0; font-size: 19px; font-weight: 700; color: var(--c); }
 
+.classes { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 18px 0 0; }
+.tag {
+  display: inline-block; padding: 4px 11px; border-radius: 999px;
+  font: 600 13px var(--sans); color: var(--muted); background: rgb(255 255 255 / .03); border: 1px solid var(--line-2);
+}
+.tag:hover { color: var(--text); border-color: #4a5463; text-decoration: none; }
+.tag.cat { color: var(--c); border-color: color-mix(in srgb, var(--c) 40%, var(--line-2)); }
+.tag.level span { font-size: 9px; vertical-align: 1px; }
+
+.related { padding: 8px 0 56px; }
+.related h2 { font-size: 24px; margin: 0 0 16px; }
+.related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px; }
+
 .tabs { display: flex; gap: 4px; margin-top: 28px; }
 .tabs a { padding: 12px 18px; margin-bottom: -1px; font-weight: 700; color: var(--muted); border-bottom: 2.5px solid transparent; }
 .tabs a:hover { color: var(--text); text-decoration: none; }
@@ -25,7 +38,9 @@ h1 { margin: 0; font-size: clamp(40px, 6vw, 60px); line-height: 1; letter-spacin
   .tabs a { padding: 10px 14px; }
   /* On the play tab the board matters; the header gets out of the way. */
   .compact { padding-top: 16px; }
-  .compact .crumbs, .compact .kicker { display: none; }
+  .compact .crumbs, .compact .kicker, .compact .classes { display: none; }
+  .classes { margin-top: 14px; }
+  .tag { font-size: 12px; padding: 3px 9px; }
   .compact .avatar { width: 44px !important; }
   .compact h1 { font-size: 32px; }
   .compact .character { margin-top: 2px; font-size: 14px; }

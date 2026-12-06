@@ -31,6 +31,11 @@ jobs:
         with:
           python-version: '3.13'
 
+      # Every algorithms/<slug>/meta.json must be valid: unique slugs and numbers, known categories,
+      # paradigms and difficulty, existing code files and games. Plain Node, before anything is installed.
+      - name: Validate catalog
+        run: node website/scripts/build-content.mjs
+
       # The implementations must still match the video before the site goes out.
       - name: Test TypeScript
         run: node --test "tests/**/*.test.ts"

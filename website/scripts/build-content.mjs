@@ -1,12 +1,17 @@
-// Collects algorithms/<category>/<slug>/ into src/generated/catalog.ts for the website.
+// Collects algorithms/<slug>/ into src/generated/catalog.ts for the website.
 // Markdown and code are rendered to HTML here, at build time, so the app ships no parser.
+// The folder says nothing about the category: classification lives in meta.json only.
 //
-//   meta.json           number, title, character, colour, tags, facts, code files, visualization
+//   meta.json           number, title, character, colour, categories, paradigms, difficulty, tags, facts, code, visualization
 //   README.md           overview tab
 //   implementation.md   code tab; <!-- code --> marks where the code viewer goes
+//
+// The taxonomies are algorithms/categories.json, paradigms.json and difficulty.json (id → title, in display order).
+// Any invalid meta.json fails the build with every problem listed (scripts/content/catalog-schema.mjs).
 import {existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {validateCatalog} from './content/catalog-schema.mjs';
 import {codeBlock, markdown} from './content/markdown.mjs';
 
 const WEBSITE = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,24 +22,36 @@ const OUT = join(WEBSITE, 'src', 'generated', 'catalog.ts');
 
 const readJson = file => JSON.parse(readFileSync(file, 'utf8'));
 const readText = file => readFileSync(file, 'utf8');
-const fail = (file, message) => { throw new Error(`${relative(REPO, file)}: ${message}`); };
 
-const categoryTitles = readJson(join(ALGORITHMS, 'categories.json'));
+const taxonomies = {
+  categories: readJson(join(ALGORITHMS, 'categories.json')),
+  paradigms: readJson(join(ALGORITHMS, 'paradigms.json')),
+  difficulty: readJson(join(ALGORITHMS, 'difficulty.json')),
+};
 const upcoming = readJson(join(ALGORITHMS, 'upcoming.json')).upcoming ?? [];
 
-function loadAlgorithm(category, slug) {
-  const dir = join(ALGORITHMS, category, slug);
-  const metaFile = join(dir, 'meta.json');
-  const meta = readJson(metaFile);
-  for (const field of ['slug', 'number', 'title', 'character', 'tagline', 'color']) {
-    if (meta[field] == null) fail(metaFile, `missing "${field}"`);
-  }
-  if (meta.slug !== slug) fail(metaFile, `slug "${meta.slug}" must match the folder name "${slug}"`);
-  if (!categoryTitles[category]) fail(metaFile, `unknown category "${category}", add it to algorithms/categories.json`);
-  if (meta.visualization && !existsSync(join(VISUALIZATIONS, meta.visualization))) {
-    fail(metaFile, `visualizations/${meta.visualization} does not exist`);
-  }
+const entries = readdirSync(ALGORITHMS, {withFileTypes: true})
+  .filter(d => d.isDirectory() && existsSync(join(ALGORITHMS, d.name, 'meta.json')))
+  .map(d => ({folder: d.name, meta: readJson(join(ALGORITHMS, d.name, 'meta.json'))}));
 
+const errors = validateCatalog(
+  entries,
+  taxonomies,
+  name => existsSync(join(VISUALIZATIONS, name)),
+  (folder, file) => existsSync(join(ALGORITHMS, folder, file)),
+);
+for (const u of upcoming) {
+  for (const id of u.categories ?? []) {
+    if (!Object.hasOwn(taxonomies.categories, id)) errors.push(`upcoming.json: #${u.number} has unknown category "${id}"`);
+  }
+}
+if (errors.length) {
+  console.error(`content: ${errors.length} problem(s) in algorithms/:\n  ${errors.join('\n  ')}`);
+  process.exit(1);
+}
+
+function loadAlgorithm({folder: slug, meta}) {
+  const dir = join(ALGORITHMS, slug);
   const overview = markdown(readText(join(dir, 'README.md')));
   const implFile = join(dir, 'implementation.md');
   const [implBefore = '', implAfter = ''] = existsSync(implFile)
@@ -48,7 +65,9 @@ function loadAlgorithm(category, slug) {
     // "Сыграть против …" needs the genitive: Дейкстры, Левенштейна. A* stays A*.
     opponent: meta.opponent ?? meta.title,
     featured: meta.featured === true,
-    category,
+    categories: meta.categories,
+    paradigms: meta.paradigms,
+    difficulty: meta.difficulty,
     character: meta.character,
     tagline: meta.tagline,
     color: meta.color,
@@ -60,7 +79,7 @@ function loadAlgorithm(category, slug) {
       const source = readText(join(dir, file));
       return {
         lang, label, file,
-        path: `algorithms/${category}/${slug}/${file}`,
+        path: `algorithms/${slug}/${file}`,
         source,
         html: codeBlock(source, lang),
       };
@@ -69,22 +88,17 @@ function loadAlgorithm(category, slug) {
   };
 }
 
-const algorithms = [];
-for (const category of readdirSync(ALGORITHMS, {withFileTypes: true}).filter(d => d.isDirectory())) {
-  for (const slug of readdirSync(join(ALGORITHMS, category.name), {withFileTypes: true}).filter(d => d.isDirectory())) {
-    if (existsSync(join(ALGORITHMS, category.name, slug.name, 'meta.json'))) {
-      algorithms.push(loadAlgorithm(category.name, slug.name));
-    }
-  }
-}
-algorithms.sort((a, b) => a.number - b.number);
-const numbers = algorithms.map(a => a.number);
-if (new Set(numbers).size !== numbers.length) throw new Error('two algorithms share a "number" in meta.json');
+const algorithms = entries.map(loadAlgorithm).sort((a, b) => a.number - b.number);
+const terms = map => Object.entries(map).map(([id, title]) => ({id, title}));
 
 const banner = '// Generated by scripts/build-content.mjs from ../algorithms. Do not edit.\n';
-const body = `import type {Algorithm, Upcoming} from '../app/core/catalog.model';
+const body = `import type {Algorithm, Term, Upcoming} from '../app/core/catalog.model';
 
-export const CATEGORY_TITLES: Record<string, string> = ${JSON.stringify(categoryTitles, null, 2)};
+export const CATEGORIES: readonly Term[] = ${JSON.stringify(terms(taxonomies.categories), null, 2)};
+
+export const PARADIGMS: readonly Term[] = ${JSON.stringify(terms(taxonomies.paradigms), null, 2)};
+
+export const DIFFICULTIES: readonly Term[] = ${JSON.stringify(terms(taxonomies.difficulty), null, 2)};
 
 export const ALGORITHMS: readonly Algorithm[] = ${JSON.stringify(algorithms, null, 2)};
 

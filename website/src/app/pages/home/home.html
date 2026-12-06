@@ -19,20 +19,95 @@
 </section>
 
 <section id="series" class="wrap section">
-  @for (group of catalog.groups; track group.id) {
-    <div class="group">
-      <div class="group-head">
-        <h2>{{ group.title }}</h2>
-        <span class="count">{{ group.algorithms.length }} из {{ group.algorithms.length + group.upcoming.length }}</span>
-      </div>
-      <div class="grid">
-        @for (algorithm of group.algorithms; track algorithm.slug) {
-          <onyx-algorithm-card [algorithm]="algorithm" />
+  @let q = query();
+  <div class="cat-head">
+    <h2>Персонажи</h2>
+    <span class="count" aria-live="polite">
+      @if (filtered()) { найдено {{ results().length }} из {{ catalog.algorithms.length }} }
+      @else { {{ characters(catalog.algorithms.length) }} }
+    </span>
+  </div>
+
+  <div class="controls">
+    <label class="search">
+      <span class="sr-only">Поиск персонажа</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <input #searchBox type="search" placeholder="Имя, способность или тема" autocomplete="off" enterkeyhint="search"
+             (input)="search($event)" />
+    </label>
+
+    @if (catalog.categories.length > 1) {
+      <div #categoryRow class="chips-row" role="group" aria-label="Категории">
+        <button type="button" class="pill" [class.on]="!q.category" [attr.aria-pressed]="!q.category"
+                (click)="set({category: null})">Все</button>
+        @for (c of catalog.categories; track c.id) {
+          <button type="button" class="pill" [class.on]="q.category === c.id" [attr.aria-pressed]="q.category === c.id"
+                  (click)="toggle('category', c.id)">{{ c.title }} <span class="n">{{ c.count }}</span></button>
         }
-        @for (next of group.upcoming; track next.number) {
+      </div>
+    }
+
+    <details class="more" [open]="moreOpen() || extraOn() > 0" (toggle)="toggleMore($event)">
+      <summary>
+        Ещё фильтры и порядок
+        @if (extraOn()) { <span class="badge">{{ extraOn() }}</span> }
+      </summary>
+      <div class="more-body">
+        @if (catalog.paradigms.length > 1) {
+          <div class="facet">
+            <span class="facet-title">Как решает</span>
+            <div class="chips-row wrap-row" role="group" aria-label="Парадигмы">
+              @for (p of catalog.paradigms; track p.id) {
+                <button type="button" class="pill small" [class.on]="q.paradigm === p.id" [attr.aria-pressed]="q.paradigm === p.id"
+                        (click)="toggle('paradigm', p.id)">{{ p.title }}</button>
+              }
+            </div>
+          </div>
+        }
+        @if (catalog.difficulties.length > 1) {
+          <div class="facet">
+            <span class="facet-title">Сложность</span>
+            <div class="chips-row wrap-row" role="group" aria-label="Сложность">
+              @for (d of catalog.difficulties; track d.id) {
+                <button type="button" class="pill small" [class.on]="q.difficulty === d.id" [attr.aria-pressed]="q.difficulty === d.id"
+                        (click)="toggle('difficulty', d.id)">{{ d.title }}</button>
+              }
+            </div>
+          </div>
+        }
+        <label class="facet sort">
+          <span class="facet-title">Порядок</span>
+          <select (change)="sortBy($event)">
+            @for (s of sorts(); track s.key) {
+              <option [value]="s.key" [selected]="q.sort === s.key">{{ s.title }}</option>
+            }
+          </select>
+        </label>
+      </div>
+    </details>
+
+    @if (filtered()) {
+      <button type="button" class="reset" (click)="reset()">✕ Сбросить фильтры</button>
+    }
+  </div>
+
+  @if (results().length) {
+    <div class="grid">
+      @for (algorithm of results(); track algorithm.slug) {
+        <onyx-algorithm-card [algorithm]="algorithm" />
+      }
+      @if (!filtered()) {
+        @for (next of catalog.upcoming; track next.number) {
           <onyx-upcoming-card [upcoming]="next" />
         }
-      </div>
+      }
+    </div>
+  } @else {
+    <div class="empty">
+      <div class="empty-eyes" aria-hidden="true">👀</div>
+      <h3>Такого персонажа пока нет</h3>
+      <p>Попробуй другое слово или сбрось фильтры. Новые персонажи приходят вместе с роликами.</p>
+      <button type="button" class="btn" (click)="reset()">Показать всех</button>
     </div>
   }
 </section>

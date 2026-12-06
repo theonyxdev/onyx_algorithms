@@ -1,12 +1,12 @@
 /**
- * "Fool Levenshtein": the rules of the game around algorithms/dynamic-programming/levenshtein.
+ * "Fool Levenshtein": the rules of the game around algorithms/levenshtein.
  * No DOM here: the website draws the table and the input, this file decides who won.
  *
  * You get a word and type it with a typo (one or two edits away, otherwise it is not a typo).
  * He ranks his dictionary by distance to what you typed. If his first guess is your word, he wins;
  * if a typo makes another word look closer, you fooled him.
  */
-import {distance, editTable, type Guess, rank} from '#algorithms/dynamic-programming/levenshtein/levenshtein';
+import {distance, editTable, type Guess, rank} from '#algorithms/levenshtein/levenshtein';
 
 /** His dictionary. Common words first: on equal distance he picks the earlier one, like a real spell checker. */
 export const DICTIONARY: readonly string[] = [

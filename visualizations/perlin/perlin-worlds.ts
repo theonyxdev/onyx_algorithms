@@ -1,11 +1,11 @@
 /**
- * "Perlin worlds": a map generator around algorithms/procedural/perlin.
+ * "Perlin worlds": a map generator around algorithms/perlin.
  * No DOM here: this file turns a seed into map pixels and numbers, the website puts them on a canvas.
  *
  * Challenge: find the seed with the highest mountain. Only the standard 5 layers count,
  * otherwise everyone would just crank the layers.
  */
-import {heightMap} from '#algorithms/procedural/perlin/perlin';
+import {heightMap} from '#algorithms/perlin/perlin';
 
 export const DEFAULT_OCTAVES = 5;
 export const MAX_SEED = 999_999;

@@ -1,11 +1,11 @@
 /**
- * "Beat Minimax": tic-tac-toe against algorithms/game-ai/minimax.
+ * "Beat Minimax": tic-tac-toe against algorithms/minimax.
  * No DOM here: the website draws the board, this file runs the game.
  *
  * You tap a cell, he answers at once and shows what he saw: the score of every free cell
  * from his side (+1 he wins, 0 draw, -1 he loses). Spoiler: the best you can get is a draw.
  */
-import {bestMove, type Cell, emptyBoard, isFull, type MoveScore, type Player, scoreMoves, winner, winningLine} from '#algorithms/game-ai/minimax/minimax';
+import {bestMove, type Cell, emptyBoard, isFull, type MoveScore, type Player, scoreMoves, winner, winningLine} from '#algorithms/minimax/minimax';
 
 export type Outcome = 'playing' | 'you-win' | 'he-wins' | 'draw';
 

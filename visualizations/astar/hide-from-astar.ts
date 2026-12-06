@@ -1,12 +1,12 @@
 /**
- * "Hide from A*": a canvas game around the real implementation in algorithms/graphs/astar.
+ * "Hide from A*": a canvas game around the real implementation in algorithms/astar.
  * Framework-free: the website wraps it in a component and renders the stats itself.
  *
  * You draw walls, drag yourself or the enemy; A* re-plans on every change.
  * You cannot hide completely (the path must stay open) — the score is how many cells
  * you made him check.
  */
-import {astar, bfs, type Cell, type Grid, type SearchResult} from '#algorithms/graphs/astar/astar';
+import {astar, bfs, type Cell, type Grid, type SearchResult} from '#algorithms/astar/astar';
 
 export interface GameStats {
   /** Cells A* checked; the score. */

@@ -1,0 +1,24 @@
+{
+  "slug": "perlin",
+  "number": 4,
+  "title": "Шум Перлина",
+  "opponent": "Шума Перлина",
+  "character": "Строит целые миры из одного числа",
+  "tagline": "Ставит случайные склоны в узлах сетки и плавно их соединяет. Слои помельче превращают холмы в горы, а сид решает, какой выйдет мир.",
+  "color": "#5fd4c4",
+  "categories": ["procedural", "math"],
+  "paradigms": ["randomized"],
+  "difficulty": "intermediate",
+  "tags": ["процедурная генерация", "Minecraft", "рельеф"],
+  "facts": [
+    ["Придуман", "1983, Кен Перлин, после «Трона»"],
+    ["Награда", "технический «Оскар», 1997"],
+    ["Где", "рельеф Minecraft, облака, огонь в кино"],
+    ["Сид", "то же число — тот же мир"]
+  ],
+  "code": [
+    {"lang": "typescript", "label": "TypeScript", "file": "perlin.ts"},
+    {"lang": "python", "label": "Python", "file": "perlin.py"}
+  ],
+  "visualization": "perlin"
+}

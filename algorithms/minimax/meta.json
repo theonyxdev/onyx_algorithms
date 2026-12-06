@@ -1,0 +1,24 @@
+{
+  "slug": "minimax",
+  "number": 3,
+  "title": "Минимакс",
+  "opponent": "Минимакса",
+  "character": "Никогда не проигрывает в крестики-нолики",
+  "tagline": "Перед каждым ходом доигрывает в голове все партии до конца и берёт ход, где худшее для него ничья.",
+  "color": "#ff7eb6",
+  "categories": ["game-ai"],
+  "paradigms": ["brute-force", "recursion"],
+  "difficulty": "intermediate",
+  "tags": ["игровой ИИ", "крестики-нолики", "перебор"],
+  "facts": [
+    ["Счёт", "победа +1, ничья 0, проигрыш −1"],
+    ["Партий из пустой доски", "255 168"],
+    ["Итог при идеальной игре", "всегда ничья"],
+    ["Потомки", "альфа-бета в шахматных движках"]
+  ],
+  "code": [
+    {"lang": "typescript", "label": "TypeScript", "file": "minimax.ts"},
+    {"lang": "python", "label": "Python", "file": "minimax.py"}
+  ],
+  "visualization": "minimax"
+}

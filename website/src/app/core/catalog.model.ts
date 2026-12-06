@@ -1,4 +1,4 @@
-/** One algorithm, as scripts/build-content.mjs collects it from algorithms/<category>/<slug>/. */
+/** One algorithm, as scripts/build-content.mjs collects it from algorithms/<slug>/. */
 export interface Algorithm {
   readonly slug: string;
   readonly number: number;
@@ -7,7 +7,12 @@ export interface Algorithm {
   readonly opponent: string;
   /** The one the home page invites you to play: the character of the latest video. */
   readonly featured: boolean;
-  readonly category: string;
+  /** Ids from algorithms/categories.json: what it is used for. Several are fine. */
+  readonly categories: readonly string[];
+  /** Ids from algorithms/paradigms.json: how it solves the problem. */
+  readonly paradigms: readonly string[];
+  /** Id from algorithms/difficulty.json. */
+  readonly difficulty: string;
   /** The character line from the video: "Враг, который уже знает дорогу". */
   readonly character: string;
   readonly tagline: string;
@@ -43,6 +48,12 @@ export interface CodeFile {
 export interface Upcoming {
   readonly number: number;
   readonly title: string;
-  readonly category: string;
+  readonly categories?: readonly string[];
   readonly character: string;
+}
+
+/** One entry of a taxonomy file: categories.json, paradigms.json, difficulty.json. */
+export interface Term {
+  readonly id: string;
+  readonly title: string;
 }

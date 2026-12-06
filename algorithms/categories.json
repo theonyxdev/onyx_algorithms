@@ -1,10 +1,15 @@
 {
   "graphs": "Графы",
-  "game-ai": "Игровой ИИ",
-  "procedural": "Процедурная генерация",
+  "pathfinding": "Поиск пути",
   "searching": "Поиск",
   "sorting": "Сортировка",
-  "dynamic-programming": "Динамическое программирование",
-  "greedy": "Жадные алгоритмы",
+  "strings": "Обработка строк",
+  "optimization": "Оптимизация",
+  "game-ai": "Игровой ИИ",
+  "procedural": "Процедурная генерация",
+  "compression": "Сжатие данных",
+  "cryptography": "Криптография",
+  "math": "Математика",
+  "geometry": "Вычислительная геометрия",
   "data-structures": "Структуры данных"
 }

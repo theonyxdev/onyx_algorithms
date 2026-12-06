@@ -1,0 +1,25 @@
+{
+  "slug": "dijkstra",
+  "number": 2,
+  "title": "Дейкстра",
+  "opponent": "Дейкстры",
+  "character": "Знает, как тебе быстрее доехать домой",
+  "tagline": "Подписывает у каждого перекрёстка «минут от тебя», начиная с ближайших, и переписывает метку, если нашёл дорогу короче.",
+  "color": "#6dd36b",
+  "categories": ["graphs", "pathfinding"],
+  "paradigms": ["greedy"],
+  "difficulty": "intermediate",
+  "tags": ["кратчайший путь", "графы", "навигация"],
+  "facts": [
+    ["Придуман", "1956, опубликован в 1959"],
+    ["Находит", "самый быстрый путь"],
+    ["Время", "O(E log V) с кучей"],
+    ["Нельзя", "отрицательные веса"]
+  ],
+  "code": [
+    {"lang": "typescript", "label": "TypeScript", "file": "dijkstra.ts"},
+    {"lang": "python", "label": "Python", "file": "dijkstra.py"}
+  ],
+  "visualization": "dijkstra",
+  "featured": true
+}

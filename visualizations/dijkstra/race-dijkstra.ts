@@ -1,12 +1,12 @@
 /**
- * "Race Dijkstra": a canvas game around the real implementation in algorithms/graphs/dijkstra.
+ * "Race Dijkstra": a canvas game around the real implementation in algorithms/dijkstra.
  * Framework-free: the website wraps it in a component and renders the stats itself.
  *
  * You tap crossroads to drive from "you" to home; every road shows its minutes.
  * Then Dijkstra replays his search and shows his route. Find one as fast as his and you win the round.
  * "New traffic" re-rolls the minutes.
  */
-import {dijkstra, type Road, type Route, routeMinutes} from '#algorithms/graphs/dijkstra/dijkstra';
+import {dijkstra, type Road, type Route, routeMinutes} from '#algorithms/dijkstra/dijkstra';
 
 export interface RaceStats {
   /** Minutes of your route so far. */

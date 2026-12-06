@@ -1,0 +1,10 @@
+{
+  "greedy": "Жадный подход",
+  "dynamic-programming": "Динамическое программирование",
+  "divide-and-conquer": "Разделяй и властвуй",
+  "brute-force": "Перебор",
+  "backtracking": "Поиск с возвратом",
+  "heuristic-search": "Эвристический поиск",
+  "randomized": "Рандомизированные алгоритмы",
+  "recursion": "Рекурсия"
+}

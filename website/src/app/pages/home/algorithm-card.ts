@@ -1,5 +1,6 @@
-import {ChangeDetectionStrategy, Component, input} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject, input} from '@angular/core';
 import {RouterLink} from '@angular/router';
+import {Catalog} from '../../core/catalog';
 import type {Algorithm} from '../../core/catalog.model';
 import {Avatar} from '../../ui/avatar';
 
@@ -10,7 +11,7 @@ import {Avatar} from '../../ui/avatar';
   host: {'[style.--c]': 'algorithm().color'},
   template: `
     @let a = algorithm();
-    <a class="cover" [routerLink]="['/', a.slug]" [attr.aria-label]="a.title + ': обзор'"></a>
+    <a class="cover" [routerLink]="['/', a.slug]" [attr.aria-label]="'#' + a.number + ' ' + a.title + ': ' + a.character"></a>
     <div class="top">
       <onyx-avatar [color]="a.color" [size]="58" />
       <span class="num">#{{ a.number }}</span>
@@ -19,7 +20,7 @@ import {Avatar} from '../../ui/avatar';
     <p class="character">{{ a.character }}</p>
     <p class="tagline">{{ a.tagline }}</p>
     <div class="chips">
-      @for (tag of a.tags; track tag) { <span class="chip">{{ tag }}</span> }
+      @for (id of a.categories; track id) { <span class="chip">{{ catalog.categoryTitle(id) }}</span> }
     </div>
     <div class="actions">
       <a [routerLink]="['/', a.slug]">Обзор</a>
@@ -30,5 +31,6 @@ import {Avatar} from '../../ui/avatar';
   styleUrl: './card.css',
 })
 export class AlgorithmCard {
+  protected readonly catalog = inject(Catalog);
   readonly algorithm = input.required<Algorithm>();
 }

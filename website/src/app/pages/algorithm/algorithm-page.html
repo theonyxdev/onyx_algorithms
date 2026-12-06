@@ -3,7 +3,9 @@
     <div class="wrap">
       <nav class="crumbs">
         <a routerLink="/" fragment="series">Все персонажи</a><span>/</span>
-        <span>{{ categoryTitle() }}</span><span>/</span>
+        @if (mainCategory(); as cat) {
+          <a routerLink="/" [queryParams]="{cat}" fragment="series">{{ catalog.categoryTitle(cat) }}</a><span>/</span>
+        }
         <span>#{{ a.number }} {{ a.title }}</span>
       </nav>
       <div class="title">
@@ -14,6 +16,23 @@
           <p class="character">{{ a.character }}</p>
         </div>
       </div>
+      <ul class="classes" aria-label="Классификация">
+        @for (id of a.categories; track id) {
+          <li><a class="tag cat" routerLink="/" [queryParams]="{cat: id}" fragment="series">{{ catalog.categoryTitle(id) }}</a></li>
+        }
+        @for (id of a.paradigms; track id) {
+          <li><a class="tag" routerLink="/" [queryParams]="{p: id}" fragment="series">{{ catalog.paradigmTitle(id) }}</a></li>
+        }
+        <!-- A difficulty link only makes sense once the catalog has more than one level to filter by. -->
+        <li>
+          @if (catalog.difficulties.length > 1) {
+            <a class="tag level" routerLink="/" [queryParams]="{d: a.difficulty}" fragment="series" title="Сложность">
+              <span aria-hidden="true">◆</span> уровень: {{ catalog.difficultyTitle(a.difficulty).toLowerCase() }}</a>
+          } @else {
+            <span class="tag level" title="Сложность"><span aria-hidden="true">◆</span> уровень: {{ catalog.difficultyTitle(a.difficulty).toLowerCase() }}</span>
+          }
+        </li>
+      </ul>
       <nav class="tabs">
         <a routerLink="." routerLinkActive="on" [routerLinkActiveOptions]="{exact: true}" ariaCurrentWhenActive="page">Обзор</a>
         @if (a.visualization) {
@@ -28,4 +47,14 @@
   <div class="wrap" [style.--accent]="a.color">
     <router-outlet />
   </div>
+  @if (related().items.length) {
+    <section class="wrap related" aria-labelledby="related-title">
+      <h2 id="related-title">{{ related().title }}</h2>
+      <div class="related-grid">
+        @for (other of related().items; track other.slug) {
+          <onyx-algorithm-card [algorithm]="other" />
+        }
+      </div>
+    </section>
+  }
 }

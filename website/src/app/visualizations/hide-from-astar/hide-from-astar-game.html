@@ -30,9 +30,9 @@
   </div>
 
   <ul class="legend">
-    <li><i class="sw checked"></i>клетки, которые A* успел проверить</li>
-    <li><i class="sw wall"></i>стены: <b>{{ s?.walls ?? 0 }}</b> из <b>{{ s?.wallLimit ?? 0 }}</b></li>
-    <li><i class="sw path"></i>его путь к тебе</li>
+    <li><i class="sw" style="--sw: #4a1f25"></i>клетки, которые A* успел проверить</li>
+    <li><i class="sw" style="--sw: #4a5463"></i>стены: <b>{{ s?.walls ?? 0 }}</b> из <b>{{ s?.wallLimit ?? 0 }}</b></li>
+    <li><i class="sw line" style="--sw: var(--red)"></i>его путь к тебе</li>
   </ul>
 
   <p class="tip">

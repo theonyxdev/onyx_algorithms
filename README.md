@@ -10,19 +10,22 @@ a playable visualization that works on a phone, and short TypeScript and Python 
 | # | Character | Play | Code |
 |---|---|---|---|
 | 1 | **A\***, the enemy who already knows the way | [play](https://theonyxdev.github.io/onyx_algorithms/astar/play) | [typescript](algorithms/graphs/astar/astar.ts) · [python](algorithms/graphs/astar/astar.py) |
+| 2 | **Dijkstra**, the navigator who knows how to get you home faster | [play](https://theonyxdev.github.io/onyx_algorithms/dijkstra/play) | [typescript](algorithms/graphs/dijkstra/dijkstra.ts) · [python](algorithms/graphs/dijkstra/dijkstra.py) |
+| 3 | **Levenshtein**, who knows what you meant to type | [play](https://theonyxdev.github.io/onyx_algorithms/levenshtein/play) | [typescript](algorithms/dynamic-programming/levenshtein/levenshtein.ts) · [python](algorithms/dynamic-programming/levenshtein/levenshtein.py) |
 
 ## Layout
 
 ```
 algorithms/
-  categories.json              category id → title (graphs, searching, sorting, dynamic-programming, data-structures)
+  categories.json              category id → title (graphs, searching, sorting, dynamic-programming, greedy, …)
   upcoming.json                characters announced on the home page
   <category>/<slug>/
     meta.json                  number, title, character line, colour, tags, facts, code files, visualization
     README.md                  overview: how it thinks         → /<slug>
     implementation.md          walkthrough, <!-- code --> slot → /<slug>/code
     <slug>.ts, <slug>.py       the implementations, pure modules
-visualizations/<name>/         framework-free games; they import the real implementation
+visualizations/<name>/         framework-free games; they import the real implementation as #algorithms/…
+package.json                   maps #algorithms/* to algorithms/*.ts, so plain Node and the website share one import
 tests/                         node:test and unittest suites, shared fixtures
 website/                       Angular app (standalone components, signals, lazy routes)
   scripts/build-content.mjs    renders the Markdown and code into src/generated/catalog.ts at build time
@@ -33,8 +36,8 @@ website/                       Angular app (standalone components, signals, lazy
 .github/workflows/pages.yml    tests, build, deploy to GitHub Pages on push to main
 ```
 
-The game imports the same `algorithms/graphs/astar/astar.ts` that the Code tab shows, and the tests pin
-the numbers from the video (55 cells checked, a 16-step path, 153 for breadth-first search),
+Every game imports the same file that the Code tab shows, and the tests pin the numbers from each video
+(A*: 55 cells against 153; Dijkstra: 12 minutes against 20; Levenshtein: «превет» is one edit from «привет»),
 so the video, the code and the game cannot drift apart.
 
 ## Add an algorithm

@@ -1,0 +1,44 @@
+<div class="board">
+  <canvas #board aria-label="Карта города: выбери дорогу от себя до дома"></canvas>
+</div>
+
+<aside class="panel">
+  <h2>Обгони <span class="green">Дейкстру</span></h2>
+  <p class="sub">
+    Проложи дорогу домой: нажимай перекрёстки по очереди, на дорогах написаны минуты, красные стоят в пробке.
+    Потом пусти Дейкстру и сравни, кто доехал быстрее.
+  </p>
+
+  @let s = stats();
+  <div class="stats">
+    <div class="stat"><span class="k">твоя дорога</span><span class="v cyan">{{ s?.yourMinutes ?? 0 }} мин</span></div>
+    <div class="stat"><span class="k">Дейкстра</span><span class="v green">{{ s?.hisMinutes ?? '?' }} мин</span></div>
+    <div class="stat"><span class="k">не уступил ему</span><span class="v yellow">{{ s?.wins ?? 0 }}</span></div>
+    <div class="stat"><span class="k">раундов</span><span class="v muted">{{ s?.rounds ?? 0 }}</span></div>
+  </div>
+
+  @if (note(); as text) {
+    <p class="msg green" aria-live="polite">{{ text }}</p>
+  } @else {
+    <p class="msg" [class.yellow]="hint().tone === 'yellow'" [class.green]="hint().tone === 'green'" aria-live="polite">{{ hint().text }}</p>
+  }
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" (click)="run()">▶ Пустить Дейкстру</button>
+    <button type="button" class="btn" (click)="clear()">Сбросить маршрут</button>
+    <button type="button" class="btn" (click)="traffic()">Новые пробки</button>
+    <button type="button" class="btn btn-ghost-green" (click)="share()">Поделиться</button>
+  </div>
+
+  <ul class="legend">
+    <li><i class="sw line" style="--sw: #58c7ff"></i>твоя дорога</li>
+    <li><i class="sw solid" style="--sw: #6dd36b"></i>самая быстрая дорога Дейкстры</li>
+    <li><i class="sw" style="--sw: #ffd75e"></i>перекрёсток, чью метку он уже знает точно</li>
+    <li><i class="sw" style="--sw: #ff5c5c"></i>пробка: время умножено на три</li>
+  </ul>
+
+  <p class="tip">
+    Подсказка: он не угадывает. Он подписывает минуты сначала у ближайших перекрёстков и переписывает метку,
+    если нашёл дорогу короче. Поэтому ничья с ним уже победа.
+  </p>
+</aside>

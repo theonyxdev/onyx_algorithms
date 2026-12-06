@@ -9,7 +9,7 @@
       </p>
       <div class="cta">
         @if (catalog.latest; as latest) {
-          <a class="btn btn-primary" [routerLink]="['/', latest.slug, 'play']">▶ Сыграть против {{ latest.title }}</a>
+          <a class="btn btn-primary" [routerLink]="['/', latest.slug, 'play']">▶ Сыграть против {{ latest.opponent }}</a>
         }
         <a class="btn" routerLink="/" fragment="series">Все персонажи</a>
       </div>

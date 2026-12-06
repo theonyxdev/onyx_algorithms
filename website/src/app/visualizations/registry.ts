@@ -7,6 +7,8 @@ import type {Type} from '@angular/core';
  */
 const VISUALIZATIONS: Record<string, () => Promise<Type<unknown>>> = {
   astar: () => import('./hide-from-astar/hide-from-astar-game').then(m => m.HideFromAstarGame),
+  dijkstra: () => import('./race-dijkstra/race-dijkstra-game').then(m => m.RaceDijkstraGame),
+  levenshtein: () => import('./fool-levenshtein/fool-levenshtein-game').then(m => m.FoolLevenshteinGame),
 };
 
 export async function loadVisualization(name: string): Promise<Type<unknown> | undefined> {

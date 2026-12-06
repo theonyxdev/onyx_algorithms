@@ -1,0 +1,64 @@
+<div class="board lev">
+  <div class="target">
+    <span class="k">напиши с опечаткой</span>
+    <b>{{ target() }}</b>
+  </div>
+  <input class="typed" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="14"
+         placeholder="твоя опечатка" aria-label="Слово с опечаткой"
+         [value]="typed()" (input)="input($any($event.target).value)" />
+
+  @let g = grid();
+  @if (round().typed) {
+    <div class="table-head">
+      таблица правок: <b class="cyan">{{ round().typed }}</b> → <b class="purple">{{ guessWord() }}</b>
+    </div>
+    <div class="table" [style.--cols]="g.header.length + 2">
+      <span class="h"></span><span class="h"></span>
+      @for (ch of g.header; track $index) { <span class="h purple">{{ ch }}</span> }
+      @for (row of g.rows; track $index; let i = $index; let last = $last) {
+        <span class="h cyan">{{ row.letter }}</span>
+        @for (n of row.cells; track $index; let j = $index; let lastCell = $last) {
+          <span class="c" [class.zero]="n === 0" [class.answer]="last && lastCell">{{ n }}</span>
+        }
+      }
+    </div>
+  } @else {
+    <p class="empty">Начни печатать, и он построит таблицу правок до самого похожего слова.</p>
+  }
+</div>
+
+<aside class="panel">
+  <h2>Обмани <span class="purple">Левенштейна</span></h2>
+  <p class="sub">
+    Напиши слово с опечаткой, максимум {{ maxEdits }} правки. Он ищет в словаре ({{ dictionarySize }} слов)
+    самое близкое. Если угадал твоё, он победил. Если подумал на другое, обманул ты.
+  </p>
+
+  @if (note(); as text) {
+    <p class="msg green" aria-live="polite">{{ text }}</p>
+  } @else {
+    <p class="msg" [class.yellow]="hint().tone === 'yellow'" [class.green]="hint().tone === 'green'" aria-live="polite">{{ hint().text }}</p>
+  }
+
+  <ol class="guesses">
+    @for (guess of round().guesses; track guess.word; let first = $first) {
+      <li [class.top]="first" [class.mine]="guess.word === target()">
+        <span>{{ guess.word }}</span><b>{{ guess.distance }}</b>
+      </li>
+    }
+  </ol>
+
+  <div class="stats one">
+    <div class="stat"><span class="k">обманул его</span><span class="v yellow">{{ wins() }}</span></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" (click)="next()">Новое слово</button>
+    <button type="button" class="btn btn-ghost-green" (click)="share()">Поделиться</button>
+  </div>
+
+  <p class="tip">
+    Подсказка: ищи слово-соседа. «Белка» и «балка» отличаются одной буквой: напиши первую так, чтобы она
+    стала ближе ко второй.
+  </p>
+</aside>

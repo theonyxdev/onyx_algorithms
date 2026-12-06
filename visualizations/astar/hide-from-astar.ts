@@ -6,7 +6,7 @@
  * You cannot hide completely (the path must stay open) — the score is how many cells
  * you made him check.
  */
-import {astar, bfs, type Cell, type Grid, type SearchResult} from '@algorithms/graphs/astar/astar';
+import {astar, bfs, type Cell, type Grid, type SearchResult} from '#algorithms/graphs/astar/astar';
 
 export interface GameStats {
   /** Cells A* checked; the score. */

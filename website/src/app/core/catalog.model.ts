@@ -3,6 +3,8 @@ export interface Algorithm {
   readonly slug: string;
   readonly number: number;
   readonly title: string;
+  /** The title in the genitive, for "Сыграть против …". */
+  readonly opponent: string;
   readonly category: string;
   /** The character line from the video: "Враг, который уже знает дорогу". */
   readonly character: string;

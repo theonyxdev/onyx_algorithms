@@ -14,7 +14,7 @@ const HINTS: Record<GameStats['hint'], {text: string; tone: 'muted' | 'yellow'}>
   selector: 'onyx-hide-from-astar-game',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hide-from-astar-game.html',
-  styleUrl: './hide-from-astar-game.css',
+  styleUrl: '../game-layout.css',
 })
 export class HideFromAstarGame {
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('board');

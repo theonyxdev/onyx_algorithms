@@ -28,21 +28,23 @@ h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.02em; }
 .yellow { color: var(--yellow); }
 .green { color: var(--green); }
 .muted { color: var(--muted); }
+.cyan { color: var(--cyan); }
+.purple { color: #d2a8ff; }
 
 .msg { min-height: 26px; margin: 14px 0; font-weight: 700; color: var(--muted); }
 .msg.yellow { color: var(--yellow); }
 .msg.green { color: var(--green); }
 
-.actions { display: flex; gap: 8px; }
-.actions .btn { flex: 1; padding: 12px 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions .btn { flex: 1 1 30%; padding: 12px 8px; }
 
 .legend { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; color: var(--muted); font-size: 14px; }
 .legend li { display: flex; align-items: center; gap: 10px; }
 .legend b { color: var(--text); }
-.sw { width: 16px; height: 16px; border-radius: 5px; flex: none; }
-.sw.checked { background: #4a1f25; }
-.sw.wall { background: #4a5463; }
-.sw.path { height: 0; border-top: 3px dashed var(--red); border-radius: 0; }
+/* Legend swatch: a square in the given colour, or a dashed line with .line. */
+.sw { width: 16px; height: 16px; border-radius: 5px; flex: none; background: var(--sw); }
+.sw.line { height: 0; background: none; border-top: 3px dashed var(--sw); border-radius: 0; }
+.sw.solid { height: 0; background: none; border-top: 4px solid var(--sw); border-radius: 0; }
 
 .tip {
   margin: 18px 0 0; padding: 12px 14px; border-radius: 14px; font-size: 14px; color: var(--muted);

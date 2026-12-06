@@ -1,0 +1,12 @@
+{
+  "name": "onyx-algorithms",
+  "private": true,
+  "type": "module",
+  "description": "Algorithms as characters. Tests run on plain Node 24; the website lives in website/.",
+  "imports": {
+    "#algorithms/*": "./algorithms/*.ts"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.ts\""
+  }
+}

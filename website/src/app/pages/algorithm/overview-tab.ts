@@ -23,7 +23,7 @@ import {TrustedHtmlPipe} from '../../core/trusted-html.pipe';
             </dl>
           }
           @if (a.visualization) {
-            <a class="btn btn-primary btn-block" routerLink="../play">▶ Сыграть против {{ a.title }}</a>
+            <a class="btn btn-primary btn-block" routerLink="../play">▶ Сыграть против {{ a.opponent }}</a>
           }
           @if (a.code.length) {
             <a class="btn btn-block" routerLink="../code">Смотреть код</a>

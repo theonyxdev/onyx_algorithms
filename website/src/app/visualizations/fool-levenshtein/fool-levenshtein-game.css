@@ -1,0 +1,37 @@
+.lev { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+
+.target { display: flex; flex-direction: column; gap: 4px; }
+.target b { font-size: 44px; letter-spacing: -.02em; }
+
+.typed {
+  width: 100%; box-sizing: border-box; padding: 14px 18px; border-radius: 14px;
+  font: 700 28px var(--sans); color: var(--text); background: #1b2330;
+  border: 2px solid var(--line-2); outline: none;
+}
+.typed:focus { border-color: #d2a8ff; }
+
+.table-head { font-size: 14px; color: var(--muted); }
+.table {
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px;
+  width: 100%; max-width: calc(var(--cols) * 52px); margin: 0 auto;
+}
+.table span {
+  aspect-ratio: 1; display: grid; place-items: center; border-radius: 8px;
+  font: 800 clamp(12px, 3.4vw, 18px) var(--mono);
+}
+.table .h { font-family: var(--sans); font-size: clamp(14px, 3.8vw, 20px); }
+.table .c { background: #151b24; border: 1px solid #232c38; }
+.table .c.zero { color: var(--green); }
+.table .c.answer { background: #2a1f3d; border-color: #d2a8ff; color: #d2a8ff; }
+.empty { color: var(--muted); margin: 0; }
+
+.guesses { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
+.guesses li {
+  display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--line); font-weight: 700;
+}
+.guesses li b { font-family: var(--mono); color: var(--muted); }
+.guesses li.top { border-color: #d2a8ff; }
+.guesses li.mine span::after { content: ' · твоё'; color: var(--muted); font-weight: 600; }
+
+.stats.one { grid-template-columns: 1fr; margin-bottom: 14px; }

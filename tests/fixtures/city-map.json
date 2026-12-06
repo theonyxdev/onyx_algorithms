@@ -1,0 +1,13 @@
+{
+  "roads": [
+    ["you", "A", 3], ["A", "B", 4], ["B", "D", 3], ["D", "home", 2],
+    ["you", "centre", 4], ["centre", "home", 16], ["you", "E", 5], ["E", "F", 6],
+    ["F", "home", 9], ["centre", "D", 7], ["A", "centre", 5]
+  ],
+  "expected": {
+    "path": ["you", "A", "B", "D", "home"],
+    "minutes": 12,
+    "straight": 20,
+    "settled": ["you", "A", "centre", "E", "B", "D", "F", "home"]
+  }
+}

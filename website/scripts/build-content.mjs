@@ -45,6 +45,8 @@ function loadAlgorithm(category, slug) {
     slug,
     number: meta.number,
     title: meta.title,
+    // "Сыграть против …" needs the genitive: Дейкстры, Левенштейна. A* stays A*.
+    opponent: meta.opponent ?? meta.title,
     category,
     character: meta.character,
     tagline: meta.tagline,
